@@ -528,7 +528,7 @@ def main():
         controller = HAVLNGeometryNavigator(
             current=lambda: latest, query_candidates=query_geometry_candidates,
             plan=plan_geometry, advance=advance_geometry, depth_bridge=depth_bridge,
-            check_forward_depth=os.environ.get("NAV_HAVLN_GEOMETRY_FORWARD_DEPTH", "1") != "0",
+            check_forward_depth=os.environ.get("NAV_HAVLN_GEOMETRY_FORWARD_DEPTH", "0") != "0",
         )
 
         @service.tool()
@@ -555,7 +555,7 @@ def main():
             policy_url=os.environ.get("NAV_HAVLN_POLICY_URL"),
         )
         depth_safety = None
-        if os.environ.get("NAV_HAVLN_LEARNED_FORWARD_DEPTH", "1") != "0":
+        if os.environ.get("NAV_HAVLN_LEARNED_FORWARD_DEPTH", "0") != "0":
             depth_safety = HAVLNDepthSafety(
                 depth_bridge,
                 require_ground_visibility=learned_config.require_ground_visibility,

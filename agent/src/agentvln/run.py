@@ -87,6 +87,8 @@ def run_episode(args, config, snapshot, run_dir, client, policy_url=None, cancel
         "NAV_HAVLN_EXECUTOR": args.executor,
         "NAV_HAVLN_SAVE_IMAGES": "0" if cancel is not None else "1",
         "NAV_HAVLN_LEARNED_CONFIG": str(args.learned_config.resolve()),
+        "NAV_HAVLN_GEOMETRY_FORWARD_DEPTH": "1" if args.geometry_depth_guard else "0",
+        "NAV_HAVLN_LEARNED_FORWARD_DEPTH": "1" if args.learned_depth_guard else "0",
         "NAV_ARTIFACTS_DIR": str(run_dir / "visuals"),
         "PYTHONPATH": os.pathsep.join(filter(None, [
             str(root / "src"), os.environ.get("PYTHONPATH", ""),
@@ -94,10 +96,6 @@ def run_episode(args, config, snapshot, run_dir, client, policy_url=None, cancel
         "NO_PROXY": os.environ["NO_PROXY"],
         "no_proxy": os.environ["no_proxy"],
     }
-    if args.no_geometry_depth_guard:
-        environment["NAV_HAVLN_GEOMETRY_FORWARD_DEPTH"] = "0"
-    if args.no_learned_depth_guard:
-        environment["NAV_HAVLN_LEARNED_FORWARD_DEPTH"] = "0"
     if capture:
         environment["NAV_HAVLN_STEP_RECORD_DIR"] = str(run_dir / "online")
     if client.lease_id is not None:
@@ -308,12 +306,12 @@ def main():
     parser.add_argument("--executor", choices=EXECUTOR_SKILLS, default="geometry",
                         help="Local navigation executor")
     parser.add_argument(
-        "--no-geometry-depth-guard", action="store_true",
-        help="Skip geometry forward-depth checks for a simulation ablation",
+        "--geometry-depth-guard", action=argparse.BooleanOptionalAction, default=None,
+        help="Enable geometry forward-depth checks (disabled by default)",
     )
     parser.add_argument(
-        "--no-learned-depth-guard", action="store_true",
-        help="Skip learned forward-depth checks for a simulation ablation",
+        "--learned-depth-guard", action=argparse.BooleanOptionalAction, default=None,
+        help="Enable learned forward-depth checks (disabled by default)",
     )
     parser.add_argument("--batch", action="store_true", help="Evaluate all bridge shards in parallel without saving agent artifacts")
     parser.add_argument("--workers", type=int, help="Maximum simultaneous agents in batch mode")
@@ -334,10 +332,10 @@ def main():
         parser.error("--workers requires --batch and a positive count")
     if args.batch and args.observe_only:
         parser.error("--observe-only is for single-agent debugging")
-    if args.no_geometry_depth_guard and args.executor != "geometry":
-        parser.error("--no-geometry-depth-guard requires --executor geometry")
-    if args.no_learned_depth_guard and args.executor != "learned":
-        parser.error("--no-learned-depth-guard requires --executor learned")
+    if args.geometry_depth_guard is not None and args.executor != "geometry":
+        parser.error("Geometry depth guard options require --executor geometry")
+    if args.learned_depth_guard is not None and args.executor != "learned":
+        parser.error("Learned depth guard options require --executor learned")
     if args.capture_dir is not None:
         if not args.batch:
             parser.error("--capture-dir requires --batch")

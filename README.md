@@ -74,7 +74,7 @@ as `test.json` in the simulator output directory.
 
 ```bash
 .venv-agent/bin/agentvln-agent --config "${AGENTVLN_CONFIG:-config/openai.json}" \
-  --executor geometry --no-geometry-depth-guard --batch --workers 32
+  --executor geometry --batch --workers 32
 ```
 
 ## Run the learned executor
@@ -105,7 +105,7 @@ With the simulator and policy service running, start online inference.
 
 ```bash
 .venv-agent/bin/agentvln-agent --config "${AGENTVLN_CONFIG:-config/openai.json}" \
-  --executor learned --no-learned-depth-guard --batch --workers 32 \
+  --executor learned --batch --workers 32 \
   --policy-url http://127.0.0.1:18914
 ```
 
