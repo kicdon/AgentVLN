@@ -1,0 +1,11 @@
+{
+  "extends": "codex.json",
+  "model": {"name": "gpt-6.2-astra"},
+  "agents": {
+    "codex": {
+      "provider_mode": "experiment",
+      "provider": {"id": "openai"},
+      "extra_args": ["-c", "model_reasoning_effort=\"medium\""]
+    }
+  }
+}

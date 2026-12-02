@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentvln-agent"
+version = "0.1.0"
+description = "Vision-language navigation agent for HA-VLN"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "PyYAML==6.0.3",
+  "Pillow==12.3.0",
+  "mcp==1.30.0",
+  "python-dotenv==1.2.4",
+  "numpy==2.5.4",
+  "httpx==0.28.1",
+  "pydantic==2.14.1",
+]
+
+[project.scripts]
+agentvln-agent = "agentvln.run:main"
+agentvln-mcp = "agentvln.mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agentvln*", "agentvln_core*", "habitat_contract*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+agentvln = ["skills/*/SKILL.md", "skills/*/references/*.md"]

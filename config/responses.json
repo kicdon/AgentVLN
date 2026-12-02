@@ -1,0 +1,17 @@
+{
+  "extends": "codex.json",
+  "model": {"name": "your-model-id"},
+  "agents": {
+    "codex": {
+      "provider_mode": "experiment",
+      "provider": {
+        "id": "custom_responses",
+        "name": "Custom Responses API",
+        "base_url": "https://api.example.com/v1",
+        "wire_api": "responses",
+        "env_key": "RESPONSES_API_KEY"
+      },
+      "extra_args": ["-c", "model_reasoning_effort=\"medium\""]
+    }
+  }
+}

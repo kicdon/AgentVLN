@@ -1,0 +1,14 @@
+{
+  "policy_url": "http://127.0.0.1:18914",
+  "policy_timeout_s": 30,
+  "deadline_s": 120,
+  "control_dt_s": 0.5,
+  "execute_actions": 2,
+  "num_samples": 16,
+  "denoise_steps": 10,
+  "done_threshold": 0.5,
+  "done_confirmations": 2,
+  "confidence_threshold": 0.2,
+  "require_ground_visibility": false,
+  "use_sim_motion_filter": true
+}

@@ -1,0 +1,7 @@
+**
+!simulator/
+!simulator/**
+!tools/
+!tools/*.py
+**/__pycache__
+**/*.egg-info
