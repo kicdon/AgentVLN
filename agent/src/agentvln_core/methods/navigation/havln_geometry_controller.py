@@ -302,13 +302,15 @@ class HAVLNGeometryNavigateTool:
         HAVLNLearnedNavigateTool.metadata,
         name="havln_geometry_navigate",
         description=(
-            "Approach a visible point in the current front RGB. The local controller "
-            "selects a reachable nearby stopping point. point=[x,y] is normalized on the latest front RGB. Checks "
-            "the refreshed depth before forward actions and executes a bounded "
-            "number of HA-VLN actions. For terminal approach after havln_check_stop, "
-            "set stop_distance_m to approach the marked ground point directly and "
-            "measure the remaining path distance at the returned observation. "
-            "Local reached leaves the episode active."
+            "Mark a visible anchor with point=[x,y] normalized on the latest front RGB. "
+            "The controller chooses a reachable spot near the anchor and keeps that spot "
+            "fixed for this call. It may turn to face the path before moving and runs "
+            "at most max_atomic_steps actions. The ordinary local arrival radius is 0.30 m. "
+            "When forward depth checks are enabled, the controller checks refreshed depth "
+            "before moving forward. For terminal approach after havln_check_stop, set "
+            "stop_distance_m to approach the marked ground point directly and measure "
+            "the remaining path distance at the returned observation. "
+            "Local arrival leaves the episode active."
         ),
         parameters_schema={
             **_schema,
