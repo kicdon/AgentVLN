@@ -61,13 +61,13 @@ class HAVLNDepthBridge(HabitatAdapterNavigationMixin):
         return raw_bytes
 
     def _require_session(self, session_id):
-        # 原版 _query_depth 会调用此方法；这里使用已绑定观测。
+
         if self.depth is None:
             raise ValueError("Call havln_observe first")
         return self
 
     def _get_depth_array(self, session):
-        # 替换原版从 Habitat-Sim 读取深度的部分。
+
         self._require_session(None)
         return self.depth
 

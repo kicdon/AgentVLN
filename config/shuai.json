@@ -1,0 +1,17 @@
+{
+  "extends": "codex.json",
+  "model": {"name": "gpt-6.2-astra"},
+  "agents": {
+    "codex": {
+      "provider_mode": "experiment",
+      "provider": {
+        "id": "shuai",
+        "name": "SHUAI API",
+        "base_url": "https://api.shuaiapi.com/v1",
+        "wire_api": "responses",
+        "env_key": "SHUAI_API_KEY"
+      },
+      "extra_args": ["-c", "model_reasoning_effort=\"medium\""]
+    }
+  }
+}
